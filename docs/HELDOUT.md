@@ -44,7 +44,7 @@ An offline simulation retried 35 gate failures using saved base outputs. Of 27 a
 - Both scorecards are reproducible from redacted measurements with python -m toolforge.check_results. The raw test archive SHA-256 is 38f86e549b35f503c802bba837e38c935adcc0eb87a2618866c174e9f09b85d5.
 - This is a reserved subset of one synthetic corpus. The model was forced to propose a single call. Results do not establish execution correctness, abstention or transfer to unfamiliar APIs.
 - Use a new independently authored evaluation for further optimization. Include absent tools, ambiguous identifiers, missing arguments and several catalog permutations. Preserve all historical scores.
-- The Docker Desktop validator passed HTTP checks. A separate Windows CPU preview with Q8_0 and 112 LoRA tensors returned three expected lookups and blocked one ambiguous request. These four demonstrations are separate from the held-out benchmark. Remote CI remains pending. No weights or raw user prompts are included.
+- The Docker Desktop validator passed HTTP checks. A separate Windows CPU preview with Q8_0 and 112 LoRA tensors returned three expected lookups and blocked one ambiguous request. These four demonstrations are separate from the held-out benchmark. [Release CI](https://github.com/NikshayGoyal/ToolForge/actions/runs/50643783717) passed for the original commit. See the [final audit](FINAL_AUDIT.md) for subgroup intervals, p99 and validation limits. No weights or raw user prompts are included.
 
 ### Resume wording
 

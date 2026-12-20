@@ -362,11 +362,12 @@ def partition(rs):
             row["component"] = key
     skip = {}
     for a, b in combinations(pools, 2):
-        assert {r["qid"] for r in pools[a]}.isdisjoint(r["qid"] for r in pools[b])
-        assert {family(n) for r in pools[a] for n in r["names"]}.isdisjoint(
+        check({r["qid"] for r in pools[a]}.isdisjoint(r["qid"] for r in pools[b]),
+              "Question overlap")
+        check({family(n) for r in pools[a] for n in r["names"]}.isdisjoint(
             family(n) for r in pools[b] for n in r["names"]
-        )
-    assert sum(map(len, pools.values())) + len(skip) == len(rs)
+        ), "Tool family overlap")
+    check(sum(map(len, pools.values())) + len(skip) == len(rs), "Partition size drift")
     return pools
 
 
