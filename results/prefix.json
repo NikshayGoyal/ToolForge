@@ -1,0 +1,17 @@
+{
+  "02-Dev": {
+    "object_prefix": 96,
+    "prefix_exact": 63,
+    "trailing_content": 38
+  },
+  "03-Prompt": {
+    "object_prefix": 96,
+    "prefix_exact": 68,
+    "trailing_content": 10
+  },
+  "04-Stop": {
+    "object_prefix": 96,
+    "prefix_exact": 68,
+    "trailing_content": 2
+  }
+}

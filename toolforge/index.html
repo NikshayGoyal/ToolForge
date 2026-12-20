@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolForge · Call inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f2;color:#182e32;font:16px/1.55 system-ui;margin:0}
+main{max-width:1080px;margin:auto;padding:0 28px 50px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid #cdd8d6}header strong{font:700 21px system-ui;letter-spacing:-.7px}header b{background:#124b45;color:white;padding:4px 8px;border-radius:6px;margin-right:7px}
+small,label,.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1px}
+.tag{background:#e1ece5;padding:6px 11px;border-radius:20px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;line-height:1.1;margin:35px 0 10px}p{margin:6px 0 20px;color:#516367}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}article{border:1px solid #d9e0dc;background:white;border-radius:15px;padding:24px;min-width:0}
+label{display:block;margin-bottom:7px}textarea,select,button{padding:11px 13px;border-radius:7px;font:inherit;border:1px solid #c9d6d1;color:inherit;background:#fafcfb;max-width:100%}textarea{display:block;width:100%;resize:vertical;margin-bottom:19px}#text{background:#183235;color:#e4fff3;font:14px/1.55 monospace;border:0;min-height:181px}button{cursor:pointer;font-weight:600}button.primary{background:#106454;color:white;border-color:#106454}button:disabled{opacity:.5;cursor:default}
+h2{font-size:23px;letter-spacing:-.7px;margin:8px 0 12px}.check{border-top:1px solid #dee7e3;padding:15px 0}output{font-weight:650;overflow-wrap:anywhere}
+.good{color:#086249}.bad{color:#a53d20}aside{padding:16px;background:#edf5f0;border-radius:10px;margin:18px 0}aside strong{font-size:24px;display:block}select{margin:5px 0 20px}#note{font-size:14px;margin-bottom:0}a{color:#106454}details{margin-top:20px}pre{overflow:auto}summary{cursor:pointer}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:0 14px 30px}article{padding:17px}}
+</style>
+<main>
+<header><strong><b>{ }</b> ToolForge</strong><span id="mode" class="tag">Connecting</span></header>
+<h1>Inspect a tool call</h1>
+<p>Check an order lookup against two local tools. Only synthetic records A-17 and B-22 exist.</p>
+<section><article>
+<label for="examples">Example</label><select id="examples"></select>
+<label for="query">Request</label><textarea rows="2" maxlength="500" id="query"></textarea>
+<label for="text">Proposed JSON</label><textarea rows="7" maxlength="8192" spellcheck="false" id="text"></textarea>
+<div class="flex"><button class="primary" id="check">Check call</button><button id="generate" disabled>Generate with LoRA</button></div>
+<p id="note">Examples are hand-written. Live generation requires a local model.</p>
+</article><article aria-live="polite">
+<small>Validation report</small><h2 id="heading">Waiting for input</h2>
+<div id="checks"></div>
+<aside><small>Local lookup preview</small><strong id="preview">—</strong></aside>
+<p>Even a matching ID can be used with the wrong tool. Try the “Wrong intent” example.</p>
+<details><summary>View tool catalog</summary><pre id="catalog"></pre></details>
+</article></section>
+<p style="margin-top:22px">No external tools run. <a href="/docs">API reference</a></p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let ready=false, serial=0;
+function clearReport(){serial++;el('checks').replaceChildren();el('heading').textContent='Check the edited call';el('preview').textContent='—'}
+async function run(gen=false){
+clearReport();let id=serial;
+try{
+let body={query:el('query').value};if(!gen)body.text=el('text').value;
+el('heading').textContent=gen?'Generating…':'Checking…';el('generate').disabled=true;
+let res=await fetch(gen?'/predict':'/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+if(!res.ok)throw Error('Request failed ('+res.status+'). Check the input or model.');
+let d=await res.json();if(serial!==id)return;
+if(gen)el('text').value=d.text;
+el('heading').textContent=d.lookup?'Preview available':'Lookup blocked';
+for(let [title,result,ok] of [['Call structure',d.gate,d.gate==='accept'],['Argument checks',d.gate!=='accept'?'Skipped':d.issues.join(', ')||'Pass',!d.issues.length&&d.gate==='accept'],['Order ID',d.evidence,d.evidence==='id_matches']]){
+let box=document.createElement('div');box.className='check flex';let out=document.createElement('output');out.className=ok?'good':'bad';out.textContent=result.replaceAll('_',' ');box.append(title,out);el('checks').append(box)}
+el('preview').textContent=d.lookup||'—';
+}catch(e){if(serial===id)el('heading').textContent=e.message}finally{el('generate').disabled=!ready}}
+async function init(){
+const [h,c]=await Promise.all(['/health','/catalog'].map(u=>fetch(u).then(r=>r.json())));
+ready=h.model;el('mode').textContent=ready?'Local LoRA enabled':'Validator only';
+if(ready)el('note').textContent='Examples are hand-written. Generate uses the local adapter without a retry.';
+el('catalog').textContent=JSON.stringify(c.tools,null,2);
+c.cases.forEach(([label],i)=>el('examples').add(new Option(label,i)));
+el('examples').onchange=()=>{let [,q,t]=c.cases[el('examples').value];el('query').value=q;el('text').value=t;run()};
+el('check').onclick=()=>run();el('generate').onclick=()=>run(true);
+el('text').oninput=el('query').oninput=clearReport;el('examples').onchange()}
+init().catch(()=>el('mode').textContent='API unavailable')
+</script>
+</html>

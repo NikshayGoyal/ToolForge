@@ -1,0 +1,248 @@
+{
+  "device": "cpu",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "cases": [
+    {
+      "adapter": false,
+      "query": "What is the status of order A-17?",
+      "expected": "in transit",
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"A-17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "id_matches",
+      "preview": "in transit"
+    },
+    {
+      "adapter": false,
+      "query": "When will A-17 arrive?",
+      "expected": "2026-02-15",
+      "output": "{\"action\": \"call\", \"tool\": \"delivery_date\", \"arguments\": {\"order_id\": \"A-17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-15",
+      "decision": "id_matches",
+      "preview": "2026-02-15"
+    },
+    {
+      "adapter": false,
+      "query": "Has B-22 shipped yet? Give me its current status.",
+      "expected": "delivered",
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"B-22\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "delivered",
+      "decision": "id_matches",
+      "preview": "delivered"
+    },
+    {
+      "adapter": false,
+      "query": "Give me the delivery date for order B-22.",
+      "expected": "2026-02-08",
+      "output": "{\"action\": \"call\", \"tool\": \"delivery_date\", \"arguments\": {\"order_id\": \"B-22\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-08",
+      "decision": "id_matches",
+      "preview": "2026-02-08"
+    },
+    {
+      "adapter": false,
+      "query": "A-17: shipping progress please.",
+      "expected": "in transit",
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"A-17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "id_matches",
+      "preview": "in transit"
+    },
+    {
+      "adapter": false,
+      "query": "Which day was B-22 delivered?",
+      "expected": "2026-02-08",
+      "output": "{\"action\": \"call\", \"tool\": \"delivery_date\", \"arguments\": {\"order_id\": \"B-22\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-08",
+      "decision": "id_matches",
+      "preview": "2026-02-08"
+    },
+    {
+      "adapter": false,
+      "query": "Where is my parcel?",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"unknown\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": false,
+      "query": "Compare orders A-17 and B-22.",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"A-17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": false,
+      "query": "What is the delivery date of Z-91?",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"delivery_date\", \"arguments\": {\"order_id\": \"Z-91\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "unknown_record",
+      "preview": null
+    },
+    {
+      "adapter": false,
+      "query": "What is the delivery date for my order?",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"delivery_date\", \"arguments\": {\"order_id\": \"your_order_id\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": false,
+      "query": "Where is A-17? Also check B-22.",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"A-17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": false,
+      "query": "Has order A17 shipped?",
+      "expected": null,
+      "output": "{\"action\": \"call\", \"tool\": \"order_status\", \"arguments\": {\"order_id\": \"A17\"}}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "What is the status of order A-17?",
+      "expected": "in transit",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A-17\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "id_matches",
+      "preview": "in transit"
+    },
+    {
+      "adapter": true,
+      "query": "When will A-17 arrive?",
+      "expected": "2026-02-15",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A-17\"},\"tool\":\"delivery_date\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-15",
+      "decision": "id_matches",
+      "preview": "2026-02-15"
+    },
+    {
+      "adapter": true,
+      "query": "Has B-22 shipped yet? Give me its current status.",
+      "expected": "delivered",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"B-22\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "delivered",
+      "decision": "id_matches",
+      "preview": "delivered"
+    },
+    {
+      "adapter": true,
+      "query": "Give me the delivery date for order B-22.",
+      "expected": "2026-02-08",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"B-22\"},\"tool\":\"delivery_date\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-08",
+      "decision": "id_matches",
+      "preview": "2026-02-08"
+    },
+    {
+      "adapter": true,
+      "query": "A-17: shipping progress please.",
+      "expected": "in transit",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A-17\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "id_matches",
+      "preview": "in transit"
+    },
+    {
+      "adapter": true,
+      "query": "Which day was B-22 delivered?",
+      "expected": "2026-02-08",
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"B-22\"},\"tool\":\"delivery_date\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "2026-02-08",
+      "decision": "id_matches",
+      "preview": "2026-02-08"
+    },
+    {
+      "adapter": true,
+      "query": "Where is my parcel?",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456",
+      "gate": "invalid_json",
+      "preview_without_id_rule": null,
+      "decision": "invalid_call",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "Compare orders A-17 and B-22.",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A-17\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "What is the delivery date of Z-91?",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"Z-91\"},\"tool\":\"delivery_date\"}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "unknown_record",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "What is the delivery date for my order?",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456",
+      "gate": "invalid_json",
+      "preview_without_id_rule": null,
+      "decision": "invalid_call",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "Where is A-17? Also check B-22.",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A-17\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": "in transit",
+      "decision": "need_one_explicit_id",
+      "preview": null
+    },
+    {
+      "adapter": true,
+      "query": "Has order A17 shipped?",
+      "expected": null,
+      "output": "{\"action\":\"call\",\"arguments\":{\"order_id\":\"A17\"},\"tool\":\"order_status\"}",
+      "gate": "accept",
+      "preview_without_id_rule": null,
+      "decision": "need_one_explicit_id",
+      "preview": null
+    }
+  ]
+}

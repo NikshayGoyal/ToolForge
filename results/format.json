@@ -1,0 +1,35 @@
+{
+  "both_parse": {
+    "n": 386,
+    "logged": [
+      23276,
+      16298
+    ],
+    "canonical": [
+      16498,
+      16289
+    ]
+  },
+  "same_canonical_json": {
+    "n": 262,
+    "logged": [
+      13623,
+      9828
+    ],
+    "canonical": [
+      9821,
+      9821
+    ]
+  },
+  "both_exact": {
+    "n": 215,
+    "logged": [
+      10882,
+      7812
+    ],
+    "canonical": [
+      7806,
+      7806
+    ]
+  }
+}

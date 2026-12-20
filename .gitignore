@@ -1,0 +1,17 @@
+.venv*/
+.env*
+__pycache__/
+*.pyc
+*.zip
+*.safetensors
+*.bin
+private/
+data/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+*.gguf
+*.pt
+*.pth
+*.onnx

@@ -1,0 +1,420 @@
+{
+  "base": {
+    "gate": {
+      "accepted": 482,
+      "accepted_exact": 302,
+      "blocked_exact": 0
+    },
+    "grades": {
+      "exact": 302,
+      "invalid_json": 13,
+      "wrong_arguments": 167,
+      "wrong_tool": 15
+    },
+    "input_tokens": 198659,
+    "ms": [
+      2058.88,
+      7886.68
+    ],
+    "n": 497,
+    "numeric_hits": 325,
+    "output_tokens": 35876,
+    "tool_hits": 469,
+    "typed": {
+      "accepted": 472,
+      "accepted_exact": 302,
+      "blocked_exact": 0
+    },
+    "v1_counts": {
+      "accept": 482,
+      "invalid_json": 13,
+      "unknown_tool": 2
+    }
+  },
+  "history_False": {
+    "base": {
+      "gate": {
+        "accepted": 390,
+        "accepted_exact": 246,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 246,
+        "invalid_json": 11,
+        "wrong_arguments": 134,
+        "wrong_tool": 12
+      },
+      "input_tokens": 157498,
+      "ms": [
+        2144.02,
+        8098.95
+      ],
+      "n": 403,
+      "numeric_hits": 264,
+      "output_tokens": 30500,
+      "tool_hits": 380,
+      "typed": {
+        "accepted": 381,
+        "accepted_exact": 246,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 390,
+        "invalid_json": 11,
+        "unknown_tool": 2
+      }
+    },
+    "paired": {
+      "delta_pp": 4.962779156327543,
+      "losses": 28,
+      "p_exact": 0.02862665550873788,
+      "wins": 48
+    },
+    "step375": {
+      "gate": {
+        "accepted": 371,
+        "accepted_exact": 266,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 266,
+        "invalid_json": 19,
+        "invalid_structure": 6,
+        "wrong_arguments": 104,
+        "wrong_tool": 8
+      },
+      "input_tokens": 157498,
+      "ms": [
+        1847.05,
+        6770.35
+      ],
+      "n": 403,
+      "numeric_hits": 278,
+      "output_tokens": 21257,
+      "tool_hits": 370,
+      "typed": {
+        "accepted": 369,
+        "accepted_exact": 266,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 371,
+        "invalid_json": 19,
+        "missing_required": 2,
+        "structure": 6,
+        "unknown_key": 5
+      }
+    }
+  },
+  "history_True": {
+    "base": {
+      "gate": {
+        "accepted": 92,
+        "accepted_exact": 56,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 56,
+        "invalid_json": 2,
+        "wrong_arguments": 33,
+        "wrong_tool": 3
+      },
+      "input_tokens": 41161,
+      "ms": [
+        1864.04,
+        5546.93
+      ],
+      "n": 94,
+      "numeric_hits": 61,
+      "output_tokens": 5376,
+      "tool_hits": 89,
+      "typed": {
+        "accepted": 91,
+        "accepted_exact": 56,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 92,
+        "invalid_json": 2
+      }
+    },
+    "paired": {
+      "delta_pp": 2.127659574468085,
+      "losses": 5,
+      "p_exact": 0.7744140625,
+      "wins": 7
+    },
+    "step375": {
+      "gate": {
+        "accepted": 91,
+        "accepted_exact": 58,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 58,
+        "wrong_arguments": 35,
+        "wrong_tool": 1
+      },
+      "input_tokens": 41161,
+      "ms": [
+        1738.63,
+        6012.36
+      ],
+      "n": 94,
+      "numeric_hits": 65,
+      "output_tokens": 4285,
+      "tool_hits": 93,
+      "typed": {
+        "accepted": 91,
+        "accepted_exact": 58,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 91,
+        "missing_required": 2,
+        "unknown_key": 1
+      }
+    }
+  },
+  "multi_False": {
+    "base": {
+      "gate": {
+        "accepted": 220,
+        "accepted_exact": 135,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 135,
+        "invalid_json": 10,
+        "wrong_arguments": 85
+      },
+      "input_tokens": 72201,
+      "ms": [
+        2415.16,
+        9177.37
+      ],
+      "n": 230,
+      "numeric_hits": 149,
+      "output_tokens": 19341,
+      "tool_hits": 220,
+      "typed": {
+        "accepted": 212,
+        "accepted_exact": 135,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 220,
+        "invalid_json": 10
+      }
+    },
+    "paired": {
+      "delta_pp": 7.391304347826087,
+      "losses": 11,
+      "p_exact": 0.009475304279476404,
+      "wins": 28
+    },
+    "step375": {
+      "gate": {
+        "accepted": 215,
+        "accepted_exact": 152,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 152,
+        "invalid_json": 12,
+        "invalid_structure": 2,
+        "wrong_arguments": 64
+      },
+      "input_tokens": 72201,
+      "ms": [
+        2091.05,
+        7445.49
+      ],
+      "n": 230,
+      "numeric_hits": 161,
+      "output_tokens": 13740,
+      "tool_hits": 216,
+      "typed": {
+        "accepted": 214,
+        "accepted_exact": 152,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 215,
+        "invalid_json": 12,
+        "missing_required": 1,
+        "structure": 2
+      }
+    }
+  },
+  "multi_True": {
+    "base": {
+      "gate": {
+        "accepted": 262,
+        "accepted_exact": 167,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 167,
+        "invalid_json": 3,
+        "wrong_arguments": 82,
+        "wrong_tool": 15
+      },
+      "input_tokens": 126458,
+      "ms": [
+        1864.24,
+        6284.98
+      ],
+      "n": 267,
+      "numeric_hits": 176,
+      "output_tokens": 16535,
+      "tool_hits": 249,
+      "typed": {
+        "accepted": 260,
+        "accepted_exact": 167,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 262,
+        "invalid_json": 3,
+        "unknown_tool": 2
+      }
+    },
+    "paired": {
+      "delta_pp": 1.8726591760299625,
+      "losses": 22,
+      "p_exact": 0.5681724128491652,
+      "wins": 27
+    },
+    "step375": {
+      "gate": {
+        "accepted": 247,
+        "accepted_exact": 172,
+        "blocked_exact": 0
+      },
+      "grades": {
+        "exact": 172,
+        "invalid_json": 7,
+        "invalid_structure": 4,
+        "wrong_arguments": 75,
+        "wrong_tool": 9
+      },
+      "input_tokens": 126458,
+      "ms": [
+        1659.12,
+        5218.36
+      ],
+      "n": 267,
+      "numeric_hits": 182,
+      "output_tokens": 11802,
+      "tool_hits": 247,
+      "typed": {
+        "accepted": 246,
+        "accepted_exact": 172,
+        "blocked_exact": 0
+      },
+      "v1_counts": {
+        "accept": 247,
+        "invalid_json": 7,
+        "missing_required": 3,
+        "structure": 4,
+        "unknown_key": 6
+      }
+    }
+  },
+  "order": {
+    "base": {
+      "losses": 6,
+      "n": 64,
+      "original_exact": 44,
+      "reversed_exact": 38,
+      "wins": 0
+    },
+    "step375": {
+      "losses": 5,
+      "n": 64,
+      "original_exact": 46,
+      "reversed_exact": 42,
+      "wins": 1
+    }
+  },
+  "paired": {
+    "components": 295,
+    "delta_ci_pp": [
+      0.8163265306122449,
+      7.991803278688525
+    ],
+    "delta_pp": 4.426559356136821,
+    "draws": 5000,
+    "losses": 33,
+    "output_saving_ci_pct": [
+      26.516622872158113,
+      30.914754379447317
+    ],
+    "p_exact": 0.02462283158179103,
+    "wins": 55
+  },
+  "scope": "heldout",
+  "secondary_fallback": {
+    "accepted": 489,
+    "fallback": 35,
+    "hit": 335,
+    "inputs": 218461,
+    "modeled_ms": [
+      1847.05,
+      8487.89
+    ],
+    "tokens": 30369,
+    "versus_base": {
+      "components": 295,
+      "delta_ci_pp": [
+        3.2454361054766734,
+        10.141987829614605
+      ],
+      "delta_pp": 6.639839034205232,
+      "draws": 5000,
+      "losses": 22,
+      "output_saving_ci_pct": [
+        9.164400309388954,
+        21.071850204541086
+      ],
+      "p_exact": 0.00021680385841747665,
+      "wins": 55
+    }
+  },
+  "step375": {
+    "gate": {
+      "accepted": 462,
+      "accepted_exact": 324,
+      "blocked_exact": 0
+    },
+    "grades": {
+      "exact": 324,
+      "invalid_json": 19,
+      "invalid_structure": 6,
+      "wrong_arguments": 139,
+      "wrong_tool": 9
+    },
+    "input_tokens": 198659,
+    "ms": [
+      1818.5,
+      6559.58
+    ],
+    "n": 497,
+    "numeric_hits": 343,
+    "output_tokens": 25542,
+    "tool_hits": 463,
+    "typed": {
+      "accepted": 460,
+      "accepted_exact": 324,
+      "blocked_exact": 0
+    },
+    "v1_counts": {
+      "accept": 462,
+      "invalid_json": 19,
+      "missing_required": 4,
+      "structure": 6,
+      "unknown_key": 6
+    }
+  }
+}
