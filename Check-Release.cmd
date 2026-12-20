@@ -7,8 +7,9 @@ if errorlevel 1 goto failed
 .venv-check\Scripts\python.exe verify_release.py %*
 if errorlevel 1 goto failed
 echo Checks finished. Review any PENDING items above.
-goto done
+if "%~1"=="" pause
+exit /b 0
 :failed
 echo CHECK FAILED. See the error above.
-:done
-pause
+if "%~1"=="" pause
+exit /b 1

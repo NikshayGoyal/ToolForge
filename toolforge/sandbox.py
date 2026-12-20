@@ -1,6 +1,7 @@
 """Two read-only pure lookups over synthetic in-memory data. No dynamic dispatch."""
 
 import json
+import re
 
 from .data import schema
 from .routing import propose
@@ -103,12 +104,12 @@ def review(query, text):
 
 def evidence(query, text, result):
     """A deliberately narrow domain rule. Refuse ambiguous IDs even on valid JSON."""
-    import re
-
-    ids = set(re.findall(r"(?<![\w-])[A-Z]-[0-9]{2}(?![\w-])", query))
+    # Treat a second ID-like token conservatively, even if malformed.
+    # Never repair a candidate into an authorized identifier.
+    ids = set(re.findall(r"(?<![\w-])[A-Za-z](?:\s*[-–—]\s*)?[0-9]{2}(?![\w-])", query))
     if result["gate"] != "accept" or result["issues"]:
         return "invalid_call"
-    if len(ids) != 1:
+    if len(ids) != 1 or not re.fullmatch(r"[A-Z]-[0-9]{2}", next(iter(ids))):
         return "need_one_explicit_id"
     oid = json.loads(text)["arguments"]["order_id"]
     if oid not in ids:

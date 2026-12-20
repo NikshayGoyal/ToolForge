@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from .config import EXPECTED, MODEL, PIN, SPLIT_HASH, SYSTEM, WEIGHTS
+from .contract import unique
 from .data import rebuild, sha
 from .metrics import compare, paired_report, replay, require, score, summary
 from .validation import issues
@@ -25,7 +26,7 @@ def read(path, name):
 
 
 def get(path, name):
-    return json.loads(read(path, name + ".json"))
+    return json.loads(read(path, name + ".json"), object_pairs_hook=unique)
 
 
 def verify(run):
@@ -41,7 +42,7 @@ def verify(run):
     )
 
 
-def heldout(pools, path):
+def heldout(pools, path, measurements=None):
     run = get(path, "run")
     verify(run)
     rows = sorted(pools["test"], key=lambda r: sha("tf13:" + r["ref"]))
@@ -61,6 +62,7 @@ def heldout(pools, path):
     main = []
     tokens = None
     order = {}
+    records = {}
     for k in ["base", "step375"]:
         x = get(path, k)
         y = get(path, k + "_reversed")
@@ -71,7 +73,13 @@ def heldout(pools, path):
         lookup = {p["ref"]: p for p in main[-1]}
         orig = [lookup[r["ref"]] for r in stress]
         rev = score(y, stress, False)
-        delta = compare(orig, rev)
+        if measurements:
+            records[k] = [dict(x, ref=i) for i, x in enumerate(main[-1])]
+            positions = {x["ref"]: i for i, x in enumerate(main[-1])}
+            records[k + "_reversed"] = [
+                {"ref": positions[x["ref"]], "hit": x["hit"]} for x in rev
+            ]
+        delta = compare(orig, rev, 0)
         order[k] = {
             "n": len(rev),
             "original_exact": summary(orig)["grades"].get("exact", 0),
@@ -89,6 +97,8 @@ def heldout(pools, path):
     report = paired_report(*main)
     for key in ["wins", "losses", "delta_pp"]:
         require(report["paired"][key] == run["paired"][key], "Pair summary mismatch")
+    if measurements:
+        measurements.write_text(json.dumps(records, separators=(",", ":")), encoding="utf8")
     return dict(scope="heldout", order=order, **report)
 
 
@@ -220,8 +230,11 @@ def development(pools, source, root, measurements=None):
     }
     report["pilot"]["03"]["vs02"] = compare(variants["02"], variants["03"])
     report["pilot"]["04"]["vs03"] = compare(variants["03"], variants["04"])
-    verify(get(art("10"), "run"))
+    dev_run = get(art("10"), "run")
+    verify(dev_run)
+    require(dev_run["ids"] == [r["ref"] for r in rest], "Development manifest mismatch")
     a, b = [score(get(art("10"), k), rest) for k in ("base", "step375")]
+    require(all(x["inputs"] == y["inputs"] for x, y in zip(a, b)), "Prompt lengths differ")
     report["confirmation"] = paired_report(a, b)
     if measurements:
         records = {
@@ -281,12 +294,12 @@ def main():
     p.add_argument(
         "--measurements",
         type=Path,
-        help="Export development-only non-text measurements",
+        help="Export non-text measurements for the selected run",
     )
     args = p.parse_args()
     pools, meta = rebuild(args.data)
     result = (
-        heldout(pools, args.artifacts)
+        heldout(pools, args.artifacts, args.measurements)
         if args.heldout
         else development(pools, meta, args.artifacts, args.measurements)
     )

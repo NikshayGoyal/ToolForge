@@ -5,6 +5,7 @@ import math
 import random
 from collections import Counter, defaultdict
 
+from .config import MAX_NEW
 from .contract import gold_text, grade
 from .validation import equal, inspect_call
 
@@ -33,7 +34,10 @@ def score(predictions, rows, reference=True):
             )
         require(
             type(p["output_tokens"]) is int
-            and 0 <= p["output_tokens"] <= 256
+            and 0 <= p["output_tokens"] <= MAX_NEW
+            and (not reference or (type(p.get("input_tokens")) is int and p["input_tokens"] > 0))
+            and ("at_cap" not in p or p["at_cap"] is (p["output_tokens"] == MAX_NEW))
+            and type(p["ms"]) in (int, float)
             and 0 < p["ms"] < math.inf,
             "Bad telemetry",
         )
